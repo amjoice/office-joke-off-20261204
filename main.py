@@ -21,8 +21,18 @@ CLAUSES = [
 
 
 def build_joke() -> str:
-    """Join the clauses into the single submitted sentence."""
-    return " ".join(CLAUSES)
+    """Assemble the clauses into the single submitted sentence.
+
+    The clauses are walked in order and glued together with single
+    spaces, so the result reads as one flowing sentence rather than
+    a list of fragments.
+    """
+    sentence = ""
+    for clause in CLAUSES:
+        if sentence:
+            sentence += " "
+        sentence += clause
+    return sentence
 
 
 JOKE = build_joke()
